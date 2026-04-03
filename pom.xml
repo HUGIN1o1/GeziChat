@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>com.gezicoding</groupId>
+    <artifactId>InfiniteChat</artifactId>
+    <version>0.0.1-Dev</version>
+    <name>InfiniteChat</name>
+    <description>InfiniteChat</description>
+    <!--    这是一个父目录-->
+    <packaging>pom</packaging>
+
+    <modules>
+        <module>AuthenService</module>
+        <module>GateWay</module>
+        <module>RealTimeCommunicationService</module>
+        <module>MessageService</module>
+        <module>ContactService</module>
+        <module>OffLineDataStoreService</module>
+        <module>MomentService</module>
+    </modules>
+
+    <dependencies>
+        <!-- nacos依赖 -->
+        <!--网关-->
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-gateway</artifactId>
+            <version>3.1.3</version>
+        </dependency>
+
+        <!--nacos服务发现依赖-->
+        <dependency>
+            <groupId>com.alibaba.cloud</groupId>
+            <artifactId>spring-cloud-starter-alibaba-nacos-discovery</artifactId>
+            <version>2021.0.5.0</version>
+        </dependency>
+        <!-- https://mvnrepository.com/artifact/org.springframework.cloud/spring-cloud-starter-loadbalancer -->
+        <!--客户端负载均衡loadbalancer-->
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-loadbalancer</artifactId>
+            <version>3.1.4</version>
+        </dependency>
+
+    </dependencies>
+</project>

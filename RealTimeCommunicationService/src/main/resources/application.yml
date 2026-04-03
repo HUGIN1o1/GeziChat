@@ -1,0 +1,31 @@
+server:
+  port: 8086
+netty:
+  name: NettyService
+  port: 9011
+spring:
+  application:
+    name: RealTimeCommunicationService
+  jmx:
+    enabled: true
+  redis:
+    database: 0
+    host: ${REDIS_HOST:127.0.0.1}
+    port: ${REDIS_PORT:6379}
+    password: ${REDIS_PASSWORD:}
+    lettuce:
+      pool:
+        min-idle: 4
+        max-idle: 8
+        max-active: 8
+        max-wait: -1ms
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_SERVER_ADDR:127.0.0.1:8848}
+log4j:
+  appender:
+    file:
+      encoding: UTF-8
+    console:
+      encoding: UTF-8

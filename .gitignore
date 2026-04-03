@@ -1,0 +1,18 @@
+# Maven
+**/target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.cursor/
+
+# 本地环境脚本（常含密码，勿提交；可维护 env.docker.example）
+env.docker
+
+# OS
+Thumbs.db
+.DS_Store

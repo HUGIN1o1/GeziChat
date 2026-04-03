@@ -1,0 +1,79 @@
+server:
+  port: 8083
+
+## 匹配任何 2026-01-20T17:42:47.789-07:00[America/Denver] 的请求，
+## 并转发请求给 https://example.org
+spring:
+  application:
+    name: GateWay
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_SERVER_ADDR:127.0.0.1:8848}
+    gateway:
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins:
+              # 开发环境前端
+              - "http://localhost:10010"
+            allowedMethods:
+              - "GET"
+              - "POST"
+              - "PUT"
+              - "DELETE"
+              - "PATCH"
+              - "OPTIONS"
+            allowedHeaders: "*"
+            allowCredentials: true
+            maxAge: 36000
+      httpclient:
+        connect-timeout: 60000
+        response-timeout: 60000
+      routes:
+        # 登录认证服务
+        - id: AuthenticationService
+          uri: lb://AuthenticationService
+          # uri: http://localhost:8082
+          predicates:
+            - Path=/api/v1/user/**
+            # - After=2026-01-20T17:42:47.789-07:00[America/Denver]
+          filters:
+            - AddRequestHeader=X-Request-Source, InfiniteChat-GateWay
+            - AddResponseHeader=X-Response-Source, InfiniteChat-GateWay
+        # WebSocket服务
+        - id: NettyService
+          uri: lb:ws://NettyService
+          predicates:
+            - Path=/api/v1/netty
+          filters:
+            - AddRequestHeader=X-Request-Source, InfiniteChat-GateWay
+            - AddResponseHeader=X-Response-Source, InfiniteChat-GateWay
+            - AddRequestHeader=Connection, Upgrade
+            - AddRequestHeader=Upgrade, websocket
+            - AddRequestHeader=Sec-WebSocket-Version, 13
+            - AddRequestHeader=Sec-WebSocket-Extensions, permessage-deflate; client_max_window_bits
+        # 实时通信服务
+        - id: RealTimeCommunicationService
+          uri: lb://RealTimeCommunicationService
+          predicates: 
+            - Path=/api/v1/message/**
+        # 消息服务
+        - id: MessageService
+          uri: lb://MessageService
+          predicates:
+            - Path=/api/v1/chat/**
+        # 离线存储模块
+        - id: OffLineDataStoreService
+          uri: lb://OffLineDataStoreService
+          predicates:
+            - Path=/api/v1/offline/**
+        # 朋友圈模块
+        - id: MomentService
+          uri: lb://MomentService
+          predicates:
+            - Path=/api/v1/moment/**
+        - id: ContactService
+          uri: lb://ContactService
+          predicates:
+            - Path=/api/v1/contact/**
